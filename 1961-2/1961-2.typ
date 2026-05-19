@@ -1,8 +1,10 @@
 #show math.equation.where(block: false): it => box(it)
 #set math.vec(delim: "[")
+#set math.mat(delim: "[")
 #let iff = $arrow.l.r.double$
 #let implies = $arrow.r.double$
 #let ket(x) = $lr(| #x angle.r)$
+#let state(v) = $bold(upright(#v))$
 
 == 1(a)
 
@@ -301,13 +303,140 @@ For $k = 1, 2,$ let $ket(psi_k) = alpha_k ket(0) + beta_k ket(1)$ with $alpha_k,
   &= alpha_1 alpha_2 ket(00) + alpha_1 beta_2 ket(01) + beta_1 alpha_2 ket(10) + beta_1 beta_2 ket(11)
 $
 
-Let state $S = a_(00) ket(00) + a_(01) ket(01) + a_(10) ket(10) + a_(11) ket(11)$. Then if $S$ is separable, $
+Let state $S = a_(00) ket(00) + a_(01) ket(01) + a_(10) ket(10) + a_(11) ket(11)$ with $a_(00), a_(01), a_(10), a_(11) in CC$ and $|a_(00)|^2 + |a_(01)|^2 + |a_(10)|^2 + |a_(11)|^2 = 1$.
+
+Then if $S$ is separable, $
   & S = ket(psi_1) times.o ket(psi_2) \
   iff& a_(00) ket(00) + a_(01) ket(01) + a_(10) ket(10) + a_(11) ket(11) = ket(psi_1) times.o ket(psi_2) \
-  iff& a_(00) = alpha_1 alpha_2 and a_(01) = alpha_1 beta_2 and a_(10) = beta_1 alpha_2 and a_(11) = beta_1 beta_2 \
+  iff& (a_(00), a_(01), a_(10), a_(11)) = (alpha_1 alpha_2, alpha_1 beta_2, beta_1 alpha_2, beta_1 beta_2) \
   implies& a_(00) a_(11) = alpha_1 alpha_2 beta_1 beta_2 = a_(01) a_(10)
 $
 
-It remains to show that if $a_(00) a_(11) = a_(01) a_(10)$, then $S$ is separable. Let $a_(00), a_(01), a_(10), a_(11) in CC$ with $a_(00) a_(11) = a_(01) a_(10)$.
+It remains to show that if $a_(00) a_(11) = a_(01) a_(10)$, then $S$ is separable. Let $a_(00), a_(01), a_(10), a_(11) in CC$ with $|a_(00)|^2 + |a_(01)|^2 + |a_(10)|^2 + |a_(11)|^2 = 1$ and $a_(00) a_(11) = a_(01) a_(10)$.
+
+*Case 1:* $a_(00) = 0$.
+
+Then $a_(01) a_(10) = 0$, so at least one of $a_(01)$ and $a_(10)$ is zero.
+
+If $a_(01) = 0$, then choose $
+  (alpha_1, beta_1, alpha_2, beta_2) = (0, 1, a_(10), a_(11))
+$
+If $a_(10) = 0$, then choose $
+  (alpha_1, beta_1, alpha_2, beta_2) = (a_(01), a_(11), 0, 1)
+$
+
+In either case, $|alpha_1|^2 + |beta_1|^2 = 1$ and $|alpha_2|^2 + |beta_2|^2 = 1$.
+
+*Case 2:* $a_(00) eq.not 0$.
+
+Given the expansion of $ket(psi_1) times.o ket(psi_2)$, we have the following constraints on $alpha_1, beta_1, alpha_2, beta_2$:
+$
+  alpha_1 &= c \
+  alpha_2 &= a_(00)/c \
+  beta_2 &= a_(01)/c \
+  beta_1 &= a_(10)/alpha_2 = c a_(10) / a_(00) \
+  beta_1 &= a_(11)/beta_2 = c a_(11) / a_(01) = c a_(10) / a_(00)
+$
+
+So choose $
+  (alpha_1, beta_1, alpha_2, beta_2) = (c, c a_(10)/a_(00), 1/c a_(00), 1/c a_(01))
+$
+
+To verify: $
+  (alpha_1 ket(0) + beta_1 ket(1)) times.o (alpha_2 ket(0) + beta_2 ket(1))
+  &= alpha_1 alpha_2 ket(00) + alpha_1 beta_2 ket(01) + beta_1 alpha_2 ket(10) + beta_1 beta_2 ket(11) \
+  &= a_(00) ket(00) + a_(01) ket(01) + a_(10) ket(10) + (a_(10) a_(01)) / a_(00) ket(11) \
+  &= a_(00) ket(00) + a_(01) ket(01) + a_(10) ket(10) + a_(11) ket(11)
+$
+
+The remaining question is whether we can choose $c in CC$ to make $|alpha_1|^2 + |beta_1|^2 = 1$ and $|alpha_2|^2 + |beta_2|^2 = 1$. For the second constraint, we get $
+  |alpha_2|^2 + |beta_2|^2
+  &= (|a_(00)|^2 + |a_(01)|^2) / (|c|^2) \
+  implies |c|^2 &= |a_(00)|^2 + |a_(01)|^2 \
+  c &= sqrt(|a_(00)|^2 + |a_(01)|^2)
+$
+
+Substituting that into the first constraint, we get $
+  |alpha_1|^2 + |beta_1|^2
+  &= |c|^2 + lr(|c a_(10) / a_(00)|)^2 \
+  &= |c|^2 (1 + (|a_(10)|^2) / (|a_(00)|^2)) \
+  &= (|a_(00)|^2 + |a_(01)|^2) (1 + (|a_(10)|^2) / (|a_(00)|^2)) \
+  &= |a_(00)|^2 + |a_(01)|^2 + |a_(10)|^2 + (|a_(01)|^2 |a_(10)|^2) / (|a_(00)|^2) \
+  &= |a_(00)|^2 + |a_(01)|^2 + |a_(10)|^2 + |a_(11)|^2 \
+  &= 1
+$
 
 $qed$
+
+== 5(b)
+
+$
+  ket(Phi^+)
+  &= 1/sqrt(2) (ket(00) + ket(11)) \
+  &= a_(00) ket(00) + a_(01) ket(01) + a_(10) ket(10) + a_(11) ket(11)
+$ is not separable, since $a_(00) a_(11) = 1/2$ and $a_(01) a_(10) = 0$.
+
+$qed$
+
+== 5(c)
+
+Measuring $
+  state(u) = 1/sqrt(2) ket(00) + 1/2 ket(01) + 1/2 ket(10)
+$
+with respect to the standard basis of $CC^4$ yields $ket(00)$ with probability $1/2$, or $ket(01)$ or $ket(10)$ with probability $1/4$ each.
+
+Measuring $
+  state(u)
+  &= 1/sqrt(2) ket(00) + 1/2 ket(01) + 1/2 ket(10) \
+  &= 1/2 (1/sqrt(2) (ket(00) + ket(11)))
+   + 1/2 (1/sqrt(2) (ket(00) - ket(11)))
+   + 1/sqrt(2) (1/sqrt(2) (ket(01) + ket(10)))
+$
+with respect to the Bell basis yields $ket(Psi^+)$ with probability $1/2$, or $ket(Phi^+)$ or $ket( Phi^- )$ with probability $1/4$ each.
+
+== 5(d)
+
+=== (i)
+
+$
+  (I_2 times.o I_2) ket(00)
+  &= mat(1, 0, 0, 0; 0, 1, 0, 0; 0, 0, 1, 0; 0, 0, 0, 1)
+  & vec(1, 0, 0, 0)
+  &= vec(1, 0, 0, 0) \
+  (X times.o I_2) ket(00)
+  &= mat(0, 0, 1, 0; 0, 0, 0, 1; 1, 0, 0, 0; 0, 1, 0, 0)
+  & vec(1, 0, 0, 0)
+  &= vec(0, 0, 1, 0) \
+  (Z times.o I_2) ket(00)
+  &= mat(1, 0, 0, 0; 0, 1, 0, 0; 0, 0, -1, 0; 0, 0, 0, -1)
+  & vec(1, 0, 0, 0)
+  &= vec(1, 0, 0, 0) \
+  (X Z times.o I_2) ket(00)
+  &= mat(0, 0, -1, 0; 0, 0, 0, -1; 1, 0, 0, 0; 0, 1, 0, 0)
+  & vec(1, 0, 0, 0)
+  &= vec(0, 0, 1, 0)
+$
+
+=== (ii)
+
+$
+  sqrt(2) thick ket(Phi^+)
+  &= ket(00) + ket(11) =
+  && vec(1, 0, 0, 1) \
+  sqrt(2) thick (I_2 times.o I_2) ket(Phi^+)
+  &= mat(1, 0, 0, 0; 0, 1, 0, 0; 0, 0, 1, 0; 0, 0, 0, 1)
+  && vec(1, 0, 0, 1)
+  &&= vec(1, 0, 0, 1) \
+  sqrt(2) thick(X times.o I_2) ket(Phi^+)
+  &= mat(0, 0, 1, 0; 0, 0, 0, 1; 1, 0, 0, 0; 0, 1, 0, 0)
+  && vec(1, 0, 0, 1)
+  &&= vec(0, 1, 1, 0) \
+  sqrt(2) thick (Z times.o I_2) ket(Phi^+)
+  &= mat(1, 0, 0, 0; 0, 1, 0, 0; 0, 0, -1, 0; 0, 0, 0, -1)
+  && vec(1, 0, 0, 1)
+  &&= vec(1, 0, 0, -1) \
+  sqrt(2) thick (X Z times.o I_2) ket(Phi^+)
+  &= mat(0, 0, -1, 0; 0, 0, 0, -1; 1, 0, 0, 0; 0, 1, 0, 0)
+  && vec(1, 0, 0, 1)
+  &&= vec(0, -1, 1, 0)
+$
