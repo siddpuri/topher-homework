@@ -54,6 +54,7 @@ Thus $A_1 union A_2$ has measure zero.
 $qed$
 
 == 1(c)
+=== (i)
 
 Since $g$ is Riemann integrable, it is continuous a.e. by the Lebesgue Theorem. So its set of discontinuities $A_1$ has measure zero. Further, $g > 0$ a.e., so $A_2 = {x in [a, b] | g(x) = 0}$ has measure zero. This means $g$ is continuous and positive on all but $A = A_1 union A_2$, which also has measure zero by part (b).
 
@@ -81,6 +82,23 @@ $
 
 $qed$
 
+=== (ii)
+
+If $f$ is continuous and $g$ is continuous a.e., then $f g$ must be continuous a.e., so it is also Riemann integrable by the Lebesgue Theorem.
+
+Since $f g$ is integrable and $integral_a^b g(x) dif x > 0$, there is some $r in RR$ such that $
+  r = (integral_a^b f(x) g(x) dif x) / (integral_a^b g(x) dif x). $
+
+We need to show that $r = f(p)$ for some $p in [a, b]$. Assume that it is not. Then either $f(p) < r$ for all $p in [a, b]$ or $f(p) > r$ for all $p in [a, b]$. Assume w.l.o.g. that $f(p) < r$ for all $p in [a, b]$. Then $
+  integral_a^b f(x) g(x) dif x
+  &< integral_a^b r g(x) dif x \
+  &= r integral_a^b g(x) dif x \
+  &= integral_a^b f(x) g(x) dif x
+$
+which is a contradiction.
+
+$qed$
+
 == 1(d)
 === (i)
 
@@ -88,7 +106,11 @@ To show that $h$ is continuous at each irrational number in $[0, 1]$, we need to
   (forall x in [0, 1] without QQ).(forall epsilon > 0). (exists delta > 0). (forall y in [0, 1]).
   abs(x - y) < delta arrow.r.double abs(h(x) - h(y)) < epsilon. $
 
-Let $x_0 in [0, 1] without QQ$ and $epsilon > 0$. Let $Q = {p/q in [0, 1] | p, q in NN, q <= 1/epsilon}$. Note that $Q$ is finite and that $h(x) < epsilon$ for all $x in [0, 1] without Q$. So setting $
+Let $x_0 in [0, 1] without QQ$ and $epsilon > 0$. Let $Q = {p/q in [0, 1] | p, q in NN, q <= 1/epsilon}$.
+
+Note that $Q$ is finite and that $h(x) < epsilon$ for all $x in [0, 1] without Q$.
+
+So setting $
   delta = min_{x in Q} abs(x_0 - x) $
 gives us our desired property.
 
@@ -395,7 +417,6 @@ $
 with respect to the Bell basis yields $ket(Psi^+)$ with probability $1/2$, or $ket(Phi^+)$ or $ket( Phi^- )$ with probability $1/4$ each.
 
 == 5(d)
-
 === (i)
 
 $
